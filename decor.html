@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decor Archives-Furniture shop</title>
+    <link rel="stylesheet" href="index.css">
+
+    <link rel="icon"
+        href="https://img.freepik.com/premium-vector/luxurious-furniture-logo-design-concept-vector-art-illustration_761413-36232.jpg?w=360">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body,
+        html {
+            width: 100%;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5px;
+            background: white;
+            border-bottom: 1px solid lightgray;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            z-index: 999;
+        }
+
+        #navbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        #navbar li {
+            list-style: none;
+            padding: 0 20px;
+            position: relative;
+
+        }
+
+        #navbar li a {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+
+        #navbar li a:hover {
+            color: burlywood;
+            transform: scale(1.1);
+        }
+
+        #navbar li a:hover,
+        #navbar li a.active {
+            color: burlywood;
+
+        }
+
+        #navbar li a.active::after,
+        #navbar li a:hover::after {
+            content: "";
+            width: 30%;
+            height: 2px;
+            background: burlywood;
+            position: absolute;
+            bottom: -4px;
+            left: 5px;
+
+        }
+
+        #product1 {
+            text-align: center;
+            padding: 60px 80px;
+            background-color: white;
+        }
+
+        #product1 p {
+            color: #555;
+            font-size: 16px;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        #product1 h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            margin-top: 20px;
+            font-weight: 700;
+            font-size: 40px;
+        }
+
+        #product1 hr {
+            width: 70px;
+            margin-left: 500px;
+            margin-bottom: 70px;
+            padding: 0.2px;
+            background-color: #c9a03f;
+        }
+
+        .pro-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+
+        .pro {
+            position: relative;
+            background: #f3f6f7;
+            border-radius: 10px;
+            text-align: center;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .pro:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+
+        .pro img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .pro:hover img {
+            transform: scale(1.05);
+        }
+
+        .sale {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #fff;
+            color: #111;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .cart-view {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 2;
+        }
+
+        .icon-box {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(15px);
+        }
+
+        .pro:hover .icon-box {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .icon-box:hover {
+            transform: scale(1.1);
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
+
+
+        .tooltip {
+            position: absolute;
+            right: 45px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            color: #111;
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            white-space: nowrap;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .icon-box:hover .tooltip {
+            opacity: 1;
+            right: 55px;
+        }
+
+
+        .des {
+            text-align: center;
+            padding: 15px 10px 20px;
+        }
+
+        .pro .des h5,
+        .pro .des span,
+        .pro .des p {
+            display: block;
+            margin: 0 auto;
+        }
+
+        .des span {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            color: #111;
+            margin-top: 10px;
+            padding-bottom: 20px;
+
+        }
+
+        .des h5 {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: #555;
+            cursor: auto;
+
+        }
+
+
+        .circle {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding-top: 40px;
+        }
+
+        .color {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .color::after {
+            content: attr(data-color);
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--tooltip-color, #000);
+            color: #fff;
+            font-size: 11px;
+            padding: 3px 6px;
+            border-radius: 3px;
+            opacity: 0;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .color:hover::after {
+            opacity: 1;
+        }
+
+
+        .color.black {
+            background: #000;
+            --tooltip-color: #000;
+        }
+
+        .color.brown {
+            background: #7b3f00;
+            --tooltip-color: #7b3f00;
+        }
+
+        .color.gold {
+            background: #c9a03f;
+            --tooltip-color: #c9a03f;
+        }
+
+
+        .color:hover,
+        .color.active {
+            box-shadow: 0 0 0 2px #000;
+        }
+
+
+        @media (max-width: 1024px) {
+            .pro-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pro-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        #footer {
+            width: 100%;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #footer .main {
+            margin: 0;
+            height: 40vh;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: center;
+            background-color: rgba(36, 35, 35, 0.1);
+            padding: 50px;
+            margin-top: 0;
+        }
+
+        #footer .main .child1 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            margin-right: 70px;
+
+        }
+
+        #footer .main .child1 p {
+            font-weight: 500;
+            color: gray;
+
+        }
+
+        #footer .main .child2 {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            margin-left: 70px;
+            margin-right: 20px;
+
+        }
+
+        #footer .main .child2 h2 {
+            font-weight: 760;
+            padding-bottom: 20px;
+        }
+
+        #footer .main .child2 p {
+            color: burlywood;
+            font-weight: 500;
+
+        }
+
+        #footer .main .child2 p:hover {
+            color: black;
+            cursor: pointer;
+        }
+
+        #footer .main .child3 {
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            margin-left: 70px;
+            margin-right: 20px;
+
+        }
+
+        #footer .main .child3 h2 {
+            padding-bottom: 20px;
+        }
+
+        #footer .main .child3 p {
+            color: burlywood;
+            font-weight: 500;
+        }
+
+        #footer .main .child3 p:hover {
+            color: black;
+            cursor: pointer;
+        }
+
+        #footer .main .child4 {
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            margin-left: 80px;
+
+        }
+
+        #footer .main .child4 h2 {
+            padding-bottom: 20px;
+        }
+
+        #footer .main .child4 input {
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        #footer .main .child4 button {
+            margin-top: 10px;
+            padding: 8px;
+            margin-right: 70px;
+            color: white;
+            background-color: black;
+            border: black;
+            font-size: 20px;
+            font-weight: 400;
+        }
+
+        #footer .main .child4 button:hover {
+            background-color: burlywood;
+            cursor: pointer;
+            border: burlywood;
+            transition: 1s;
+        }
+
+        #footer .main2 {
+            height: 30vh;
+            background-color: rgba(36, 35, 35, 0.1);
+            display: flex;
+            flex-direction: row;
+        }
+
+        #footer .main2 .child5 {
+            font-weight: 500;
+            color: gray;
+            margin-top: 30px;
+            padding-right: 500px;
+        }
+
+        #footer .main2 .child6 {
+            margin-top: 30px;
+            margin-right: 80px;
+            display: flex;
+            flex-direction: row;
+        }
+
+        #footer .main2 .child6 #icon {
+            padding-left: 40px;
+        }
+
+        .hed {
+            display: flex;
+            flex-direction: row;
+            margin-top: 60px;
+        }
+
+        .hed .drop-down {
+            margin-left: 900px;
+        }
+    </style>
+</head>
+
+<body>
+    <section class="header">
+        <a class="active" href="index.html"><img src="./logo.png" class="logo"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="shopall.html">SHOP ALL</a></li>
+                <li><a href="decor.html">DECOR</a></li>
+                <li><a href="office.html">OFFICE</a></li>
+                <li><a href="#"><ion-icon name="search-outline"></ion-icon></a></li>
+                <li><a href="story.html">STORY</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="trackorder.html">TRACK ORDER</a></li>
+                <li><a href="help.html">HELP</a></li>
+                <li><a href="login.html">LOGIN</a></li>
+                <li>
+                    <a href="#" class="cart-toggle" aria-label="Open cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+    <h6 style="margin-top: 30px; font-size: 17px; font-weight: 400; color:#555">Home/Decor</h6>
+    <h1 style="font-size: 60px; font-weight: 500; margin-top: 5px;">DECOR</h1>
+    <div class="hed">
+        <h6 style="font-size: 17px; font-weight: 400; color:#555">Showing all 9 results</h6>
+        <div class="drop-down">
+            <select>
+                <option>Default sorting</option>
+                <option>Sort by Popularity</option>
+                <option>Sort by average rating</option>
+                <option>Sort by rating</option>
+                <option>Sort by Price:low to high</option>
+                <option>Sort by Price:high to low</option>
+            </select>
+        </div>
+    </div>
+    <section id="product1" class="section-p1">
+        <div class="pro-container">
+            <!-- PRODUCT CARD -->
+            <div class="pro">
+                <div class="sale">Sale!</div>
+                <div class="cart-view">
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Cart" class="icon">
+                        <div class="tooltip">Select Options</div>
+                    </div>
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="View" class="icon">
+                        <div class="tooltip">Quick View</div>
+                    </div>
+                </div>
+                <a href="product10.html"><img src="featuredproducts/fp1.jpg" alt=""></a>
+                <div class="des">
+                    <span>Product Name 10</span>
+                    <h5>$85.00 - $99.00</h5>
+                    <div class="circle">
+                        <div class="color black" data-color="Black"></div>
+                        <div class="color brown" data-color="Brown"></div>
+                        <div class="color gold" data-color="Gold"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pro">
+                <div class="sale">Sale!</div>
+                <div class="cart-view">
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Cart" class="icon">
+                        <div class="tooltip">Select Options</div>
+                    </div>
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="View" class="icon">
+                        <div class="tooltip">Quick View</div>
+                    </div>
+                </div>
+                <a href="product12.html"><img src="featuredproducts/fp5.jpg" alt=""></a>
+                <div class="des">
+                    <span>Product Name 12</span>
+                    <h5>$85.00 - $99.00</h5>
+                    <div class="circle">
+                        <div class="color black" data-color="Black"></div>
+                        <div class="color brown" data-color="Brown"></div>
+                        <div class="color gold" data-color="Gold"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro">
+                <div class="sale">Sale!</div>
+                <div class="cart-view">
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Cart" class="icon">
+                        <div class="tooltip">Select Options</div>
+                    </div>
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="View" class="icon">
+                        <div class="tooltip">Quick View</div>
+                    </div>
+                </div>
+                <a href="product2.html"><img src="featuredproducts/fp16.jpg" alt=""></a>
+                <div class="des">
+                    <span>Product Name 2</span>
+                    <h5>$85.00 - $99.00</h5>
+                    <div class="circle">
+                        <div class="color black" data-color="Black"></div>
+                        <div class="color brown" data-color="Brown"></div>
+                        <div class="color gold" data-color="Gold"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro">
+                <div class="sale">Sale!</div>
+                <div class="cart-view">
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Cart" class="icon">
+                        <div class="tooltip">Select Options</div>
+                    </div>
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="View" class="icon">
+                        <div class="tooltip">Quick View</div>
+                    </div>
+                </div>
+                <a href="product3.html"><img src="featuredproducts/fp4.jpg" alt=""></a>
+                <div class="des">
+                    <span>Product Name 3</span>
+                    <h5>$85.00 - $99.00</h5>
+                    <div class="circle">
+                        <div class="color black" data-color="Black"></div>
+                        <div class="color brown" data-color="Brown"></div>
+                        <div class="color gold" data-color="Gold"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro">
+                <div class="sale">Sale!</div>
+                <div class="cart-view">
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Cart" class="icon">
+                        <div class="tooltip">Select Options</div>
+                    </div>
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="View" class="icon">
+                        <div class="tooltip">Quick View</div>
+                    </div>
+                </div>
+                <a href="product4.html"><img src="./featuredproducts/fp11.jpg" alt=""></a>
+                <div class="des">
+                    <span>Product Name 4</span>
+                    <h5>$85.00 - $99.00</h5>
+                    <div class="circle">
+                        <div class="color black" data-color="Black"></div>
+                        <div class="color brown" data-color="Brown"></div>
+                        <div class="color gold" data-color="Gold"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro">
+                <div class="sale">Sale!</div>
+                <div class="cart-view">
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Cart" class="icon">
+                        <div class="tooltip">Select Options</div>
+                    </div>
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="View" class="icon">
+                        <div class="tooltip">Quick View</div>
+                    </div>
+                </div>
+                <a href="product5.html"><img src="./featuredproducts/fp12.jpg" alt=""></a>
+                <div class="des">
+                    <span>Product Name 5</span>
+                    <h5>$85.00 - $99.00</h5>
+                    <div class="circle">
+                        <div class="color black" data-color="Black"></div>
+                        <div class="color brown" data-color="Brown"></div>
+                        <div class="color gold" data-color="Gold"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro">
+                <div class="sale">Sale!</div>
+                <div class="cart-view">
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Cart" class="icon">
+                        <div class="tooltip">Select Options</div>
+                    </div>
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="View" class="icon">
+                        <div class="tooltip">Quick View</div>
+                    </div>
+                </div>
+                <a href="product7.html"><img src="./featuredproducts/fp2.jpg" alt=""></a>
+                <div class="des">
+                    <span>Product Name 7</span>
+                    <h5>$85.00 - $99.00</h5>
+                    <div class="circle">
+                        <div class="color black" data-color="Black"></div>
+                        <div class="color brown" data-color="Brown"></div>
+                        <div class="color gold" data-color="Gold"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro">
+                <div class="sale">Sale!</div>
+                <div class="cart-view">
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Cart" class="icon">
+                        <div class="tooltip">Select Options</div>
+                    </div>
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="View" class="icon">
+                        <div class="tooltip">Quick View</div>
+                    </div>
+                </div>
+                <a href="product8.html"><img src="./featuredproducts/fp1.jpg" alt=""></a>
+                <div class="des">
+                    <span>Product Name 8</span>
+                    <h5>$85.00 - $99.00</h5>
+                    <div class="circle">
+                        <div class="color black" data-color="Black"></div>
+                        <div class="color brown" data-color="Brown"></div>
+                        <div class="color gold" data-color="Gold"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="pro">
+                <div class="sale">Sale!</div>
+                <div class="cart-view">
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="Cart" class="icon">
+                        <div class="tooltip">Select Options</div>
+                    </div>
+                    <div class="icon-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709612.png" alt="View" class="icon">
+                        <div class="tooltip">Quick View</div>
+                    </div>
+                </div>
+                <a href="product9.html"> <img src="./featuredproducts/fp14.jpg" alt=""></a>
+                <div class="des">
+                    <span>Product Name 9</span>
+                    <h5>$85.00 - $99.00</h5>
+                    <div class="circle">
+                        <div class="color black" data-color="Black"></div>
+                        <div class="color brown" data-color="Brown"></div>
+                        <div class="color gold" data-color="Gold"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <section id="footer">
+        <div class="main">
+            <div class="child1">
+                <h2>FURNITURE</h2>
+                <p>SHOP</p>
+            </div>
+            <div class="child2">
+                <h2>LINKS</h2>
+                <p>Story</p>
+                <p>Contact</p>
+                <p>Track</p>
+                <p>Help</p>
+            </div>
+            <div class="child3">
+                <h2>CATEGORY</h2>
+                <p>Bedroom(6)</p>
+                <p>Decor(9)</p>
+                <p>Living Room(6)</p>
+                <p>Office(11)</p>
+            </div>
+            <div class="child4">
+                <h2>SUBSCRIBE</h2>
+                <input type="email" placeholder="Your email address....">
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <hr>
+        <div class="main2">
+            <div class="child5">
+                <p>Copyright © 2025 Furniture Shop | Powered by Furniture Shop</p>
+            </div>
+            <div class="child6">
+                <ion-icon id="icon" name="logo-facebook"></ion-icon>
+                <ion-icon id="icon" name="logo-youtube"></ion-icon>
+                <ion-icon id="icon" name="logo-instagram"></ion-icon>
+                <ion-icon id="icon" name="logo-twitter"></ion-icon>
+            </div>
+        </div>
+    </section>
+    <!-- CART OVERLAY (same structure used on product pages) -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true" style="display:none;">
+        <div class="cart-panel" role="dialog" aria-label="Shopping cart">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+            </div>
+
+            <!-- cartBody will be injected by JS -->
+            <div id="cartBody" class="cart-body">No products in the cart.</div>
+
+            <div class="cart-footer">
+                <div class="cart-foot-sub"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                <button class="cart-continue" id="viewCartBtn">View cart</button>
+                <button class="checkout" id="checkoutBtn">Checkout</button>
+                <a href="shopall.html" ><button class="continueshop">continue shopping</button></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="toggle.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="./index.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const badge = document.getElementById('cartCount');
+            if (!badge) return;
+            function readCart() {
+                try { return JSON.parse(localStorage.getItem('cart')) || []; }
+                catch (e) { return []; }
+            }
+            const cart = readCart();
+            const total = cart.reduce((s, i) => s + Number(i.qty || 0), 0);
+            badge.textContent = total;
+            // optionally hide when zero:
+            if (total === 0) badge.classList.add('hidden-zero');
+            else badge.classList.remove('hidden-zero');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const badge = document.getElementById('cartCount');
+            if (!badge) return;
+
+            let cart = [];
+            try { cart = JSON.parse(localStorage.getItem('cart')) || []; }
+            catch { }
+
+            const total = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+            badge.textContent = total;
+        });
+    </script>
+</body>
+
+</html>

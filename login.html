@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – Furniture Shop</title>
+    <link rel="stylesheet" href="index.css">
+
+    <link rel="icon"
+        href="https://img.freepik.com/premium-vector/luxurious-furniture-logo-design-concept-vector-art-illustration_761413-36232.jpg?w=360" />
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+                sans-serif;
+            background: #ffffff;
+        }
+
+        /* HEADER / NAVBAR (same as other pages) */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5px;
+            background: #fff;
+            border-bottom: 1px solid lightgray;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        #navbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        #navbar li {
+            list-style: none;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        #navbar li a {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+
+        #navbar li a:hover {
+            color: burlywood;
+            transform: scale(1.05);
+        }
+
+        #navbar li a:hover,
+        #navbar li a.active {
+            color: burlywood;
+        }
+
+        #navbar li a.active::after,
+        #navbar li a:hover::after {
+            content: "";
+            width: 30%;
+            height: 2px;
+            background: burlywood;
+            position: absolute;
+            bottom: -4px;
+            left: 5px;
+        }
+
+        
+        /* LOGIN PAGE LAYOUT */
+        .login-page {
+            padding: 120px 10% 140px;
+            background: #ffffff;
+        }
+
+        .login-heading {
+            font-size: 26px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        .login-card-wrapper {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border: 1px solid #eee;
+            padding: 60px 70px 50px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.04);
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+        }
+
+        /* ERROR BAR */
+        .login-error {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            background: #fbeaea;
+            border-top: 4px solid #b81c23;
+            padding: 15px 18px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .login-error-icon {
+            color: #b81c23;
+            font-size: 20px;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        label span {
+            color: red;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper ion-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #999;
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 26px;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px 0;
+            background: #000;
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-bottom: 18px;
+        }
+
+        .login-btn:hover {
+            background: #333;
+        }
+
+        .lost-password {
+            text-align: center;
+            font-size: 14px;
+            color: #c7a282;
+            cursor: pointer;
+        }
+
+        .lost-password:hover {
+            text-decoration: underline;
+        }
+
+        /* FOOTER (same as other pages) */
+        #footer {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #footer .main {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: center;
+            background-color: rgba(36, 35, 35, 0.1);
+            padding: 50px;
+        }
+
+        #footer .main .child1,
+        #footer .main .child2,
+        #footer .main .child3,
+        #footer .main .child4 {
+            padding: 30px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #footer .main .child1 {
+            margin-right: 70px;
+        }
+
+        #footer .main .child1 p {
+            font-weight: 500;
+            color: gray;
+        }
+
+        #footer .main .child2 h2,
+        #footer .main .child3 h2,
+        #footer .main .child4 h2 {
+            padding-bottom: 20px;
+            font-weight: 760;
+        }
+
+        #footer .main .child2 p,
+        #footer .main .child3 p {
+            color: burlywood;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        #footer .main .child2 p:hover,
+        #footer .main .child3 p:hover {
+            color: #000;
+        }
+
+        #footer .main .child4 input {
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        #footer .main .child4 button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            color: #fff;
+            background-color: #000;
+            border: none;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        #footer .main .child4 button:hover {
+            background-color: burlywood;
+            transition: 0.3s;
+        }
+
+        #footer .main2 {
+            background-color: rgba(36, 35, 35, 0.1);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 80px;
+        }
+
+        #footer .main2 .child5 {
+            font-weight: 500;
+            color: gray;
+        }
+
+        #footer .main2 .child6 {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <section class="header">
+        <a class="active" href="index.html">
+            <img src="./logo.png" class="logo" />
+        </a>
+        <div>
+            <ul id="navbar">
+                <li><a href="shopall.html">SHOP ALL</a></li>
+                <li><a href="decor.html">DECOR</a></li>
+                <li><a href="office.html">OFFICE</a></li>
+                <li><a href="#"><ion-icon name="search-outline"></ion-icon></a></li>
+                <li><a href="story.html">STORY</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="trackorder.html">TRACK ORDER</a></li>
+                <li><a href="help.html">HELP</a></li>
+                <li><a href="login.html" class="active">LOGIN</a></li>
+                <li>
+                    <a href="#" class="cart-toggle" aria-label="Open cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </section>
+
+    <!-- LOGIN CONTENT -->
+    <section class="login-page">
+        <h2 class="login-heading">ORDERS</h2>
+
+        <div class="login-card-wrapper">
+            <!-- error bar (initially hidden) -->
+            <div id="login-error" class="login-error">
+                <div class="login-error-icon">
+                    <ion-icon name="alert-circle-outline"></ion-icon>
+                </div>
+                <div>Unknown email address. Check again or try your username.</div>
+            </div>
+
+            <div class="login-card">
+                <h3 class="login-title">LOGIN</h3>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label>Username or email address <span>*</span></label>
+                        <input type="text" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password <span>*Required</span></label>
+                        <div class="password-wrapper">
+                            <input type="password" required />
+                            <ion-icon name="eye-outline"></ion-icon>
+                        </div>
+                    </div>
+
+                    <div class="remember-row">
+                        <input type="checkbox" id="remember" />
+                        <label for="remember" style="margin-bottom:0;font-weight:400;">Remember me</label>
+                    </div>
+
+                    <button type="submit" class="login-btn">LOG IN</button>
+
+                    <div class="lost-password">Lost your password?</div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section id="footer">
+        <div class="main">
+            <div class="child1">
+                <h2>FURNITURE</h2>
+                <p>SHOP</p>
+            </div>
+            <div class="child2">
+                <h2>LINKS</h2>
+                <p>Story</p>
+                <p>Contact</p>
+                <p>Track</p>
+                <p>Help</p>
+            </div>
+            <div class="child3">
+                <h2>CATEGORY</h2>
+                <p>Bedroom (6)</p>
+                <p>Decor (9)</p>
+                <p>Living Room (6)</p>
+                <p>Office (11)</p>
+            </div>
+            <div class="child4">
+                <h2>SUBSCRIBE</h2>
+                <input type="email" placeholder="Your email address...." />
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <hr />
+        <div class="main2">
+            <div class="child5">
+                <p>Copyright © 2025 Furniture Shop | Powered by Furniture Shop</p>
+            </div>
+            <div class="child6">
+                <ion-icon id="icon" name="logo-facebook"></ion-icon>
+                <ion-icon id="icon" name="logo-youtube"></ion-icon>
+                <ion-icon id="icon" name="logo-instagram"></ion-icon>
+                <ion-icon id="icon" name="logo-twitter"></ion-icon>
+            </div>
+        </div>
+    </section>
+    <!-- CART OVERLAY (same structure used on product pages) -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true" style="display:none;">
+        <div class="cart-panel" role="dialog" aria-label="Shopping cart">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+            </div>
+
+            <!-- cartBody will be injected by JS -->
+            <div id="cartBody" class="cart-body">No products in the cart.</div>
+
+            <div class="cart-footer">
+                <div class="cart-foot-sub"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                <button class="cart-continue" id="viewCartBtn">View cart</button>
+                <button class="checkout" id="checkoutBtn">Checkout</button>
+                <a href="shopall.html" ><button class="continueshop">continue shopping</button></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="toggle.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="./index.js"></script>
+    < </body>
+
+</html>

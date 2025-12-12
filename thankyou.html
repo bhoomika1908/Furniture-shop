@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank You – Furniture Shop</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 0;
+            background: #fafafa;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 120px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .thank-box {
+            background: #fff;
+            padding: 22px;
+            border-radius: 6px;
+            border: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .order-item img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .btn-primary {
+            background: #111;
+            color: white;
+            font-weight: 700;
+            padding: 12px 20px;
+            border: none;
+            width: 220px;
+            text-align: center;
+            margin-top: 20px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn-primary:hover {
+            background: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1 id="thankTitle">Thank you!</h1>
+
+        <div class="thank-box">
+            <div style="font-size:18px;font-weight:700;margin-bottom:6px;">
+                <span id="orderId"></span>
+            </div>
+            <div>You will receive order and shipping updates via email.</div>
+        </div>
+
+        <div class="order-grid">
+            <div>
+                <div class="section-title">Contact</div>
+                <div class="thank-box" id="contactBox"></div>
+
+                <div class="section-title">Billing Details</div>
+                <div class="thank-box" id="billingBox"></div>
+
+                <div class="section-title">Payment</div>
+                <div class="thank-box" id="paymentBox"></div>
+
+                <button class="btn-primary" onclick="window.location.href='shopall.html'">
+                    Continue Shopping
+                </button>
+            </div>
+
+            <div>
+                <div class="section-title">Your Order</div>
+                <div class="thank-box" id="orderItems"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART OVERLAY (same structure used on product pages) -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true" style="display:none;">
+        <div class="cart-panel" role="dialog" aria-label="Shopping cart">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+            </div>
+
+            <!-- cartBody will be injected by JS -->
+            <div id="cartBody" class="cart-body">No products in the cart.</div>
+
+            <div class="cart-footer">
+                <div class="cart-foot-sub"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                <button class="cart-continue" id="viewCartBtn">View cart</button>
+                <button class="checkout" id="checkoutBtn">Checkout</button>
+                <a href="shopall.html" ><button class="continueshop">continue shopping</button></a>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Read order snapshot saved by checkout page
+        const order = JSON.parse(localStorage.getItem('lastOrder') || '{}');
+
+        if (!order.id) {
+            document.getElementById('thankTitle').textContent = "Order not found";
+        }
+
+        // Fill data
+        document.getElementById('orderId').textContent = "Order #" + order.id;
+
+        document.getElementById('contactBox').innerHTML = `
+        <div>${order.contact || ""}</div>
+    `;
+
+        document.getElementById('billingBox').innerHTML = `
+        <div>${order.billing.firstName} ${order.billing.lastName}</div>
+        <div>${order.billing.address}</div>
+        <div>${order.billing.apt}</div>
+        <div>${order.billing.city} ${order.billing.state} ${order.billing.zip}</div>
+        <div>${order.billing.phone}</div>
+    `;
+
+        document.getElementById('paymentBox').innerHTML = `
+        ${order.paymentMethod === "cod" ? "Cash on delivery" : "Direct bank transfer"}
+    `;
+
+        // Right side order items
+        const itemsDiv = document.getElementById('orderItems');
+        let html = "";
+        order.items?.forEach(it => {
+            html += `
+            <div class="order-item">
+                <img src="${it.img}" />
+                <div>
+                    <div style="font-weight:700">${it.title} - ${it.color}</div>
+                    <div>${it.qty} × $${it.price.toFixed(2)}</div>
+                </div>
+                <div style="margin-left:auto;font-weight:700">
+                    $${(it.qty * it.price).toFixed(2)}
+                </div>
+            </div>
+        `;
+        });
+        itemsDiv.innerHTML = html;
+
+        // 🔥 Clear lastOrder (so new order replaces old)
+        localStorage.removeItem('lastOrder');
+    </script>
+
+</body>
+
+</html>

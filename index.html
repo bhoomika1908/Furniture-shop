@@ -1,3 +1,5 @@
+<!-- https://docs.google.com/spreadsheets/d/1xiwx76D3U7YlFW93gnRuwm0NhSN3RwebC4TUp1_932o/edit?gid=383085683#gid=383085683 -->
+<!-- https://websitedemos.net/furniture-shop-04/?customize=template -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,11 +8,13 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home-Furniture Shop</title>
-    <link rel="icon" href="https://img.freepik.com/premium-vector/luxurious-furniture-logo-design-concept-vector-art-illustration_761413-36232.jpg?w=360">
+    <link rel="icon"
+        href="https://img.freepik.com/premium-vector/luxurious-furniture-logo-design-concept-vector-art-illustration_761413-36232.jpg?w=360">
     <link rel="stylesheet" href="./index.css">
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </head>
+
 <body>
     <section class="header">
         <a class="active" href="index.html"><img src="./logo.png" class="logo"></a>
@@ -21,19 +25,25 @@
                 <li><a href="office.html">OFFICE</a></li>
                 <li><a href="#"><ion-icon name="search-outline"></ion-icon></a></li>
                 <li><a href="story.html">STORY</a></li>
-                <li><a href="contact">CONTACT</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
                 <li><a href="trackorder.html">TRACK ORDER</a></li>
                 <li><a href="help.html">HELP</a></li>
                 <li><a href="login.html">LOGIN</a></li>
-                <li><a href="#"><ion-icon name="cart-outline"></ion-icon></a></li>
+                <li>
+                    <a href="#" class="cart-toggle" aria-label="Open cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </a>
+                </li>
+
             </ul>
         </div>
     </section>
     <section id="hero">
         <h4>BLACK FRIDAY IN JULY</h4>
-        <h1>UP TO 50% OFF</h1>
+        <h1>UP TO <span>50%</span> OFF</h1>
         <h3>HUNDREDS OF STYLES AVAILABLE</h3>
-        <button>SHOP NOW</button>
+        <div>SHOP NOW</div>
     </section>
     <section id="feature" class="section-p1">
         <div class="fe-box">
@@ -70,35 +80,57 @@
         <p id="hed">SHOP BY CATEGORY</p>
         <hr>
         <div class="main">
-            <div class="child">
-                <img src="https://websitedemos.net/furniture-shop-04/wp-content/uploads/sites/1116/2022/07/cat-1-600x600.jpg">  
-                <div class="subchild">
-                    <h5>BEDROOM</h5>
-                    <p>6 Products</p>
+
+            <!-- BEDROOM CARD -->
+            <a href="shopall.html" class="category-link">
+                <div class="child">
+                    <img
+                        src="https://websitedemos.net/furniture-shop-04/wp-content/uploads/sites/1116/2022/07/cat-1-600x600.jpg">
+                    <div class="subchild">
+                        <h5>BEDROOM</h5>
+                        <p>6 Products</p>
+                    </div>
                 </div>
-            </div>
-            <div class="child">
-                <img src="https://websitedemos.net/furniture-shop-04/wp-content/uploads/sites/1116/2022/07/cat-4-600x600.jpg">
-                <div class="subchild">
-                    <h5>DECOR</h5>
-                    <p>9 Products</p>
+            </a>
+
+            <!-- DECOR CARD -->
+            <a href="decor.html" class="category-link">
+                <div class="child">
+                    <img
+                        src="https://websitedemos.net/furniture-shop-04/wp-content/uploads/sites/1116/2022/07/cat-4-600x600.jpg">
+                    <div class="subchild">
+                        <h5>DECOR</h5>
+                        <p>9 Products</p>
+                    </div>
                 </div>
-            </div>
-            <div class="child">
-                <img src="https://websitedemos.net/furniture-shop-04/wp-content/uploads/sites/1116/2022/07/cat-3-600x600.jpg"> 
-                <div class="subchild">
-                    <h5>LIVING ROOM</h5>
-                    <p>6 Products</p>
+            </a>
+
+            <!-- LIVING ROOM CARD -->
+            <a href="shopall.html" class="category-link">
+                <div class="child">
+                    <img
+                        src="https://websitedemos.net/furniture-shop-04/wp-content/uploads/sites/1116/2022/07/cat-3-600x600.jpg">
+                    <div class="subchild">
+                        <h5>LIVING ROOM</h5>
+                        <p>6 Products</p>
+                    </div>
                 </div>
-            </div>
-            <div class="child">
-                <img src="https://websitedemos.net/furniture-shop-04/wp-content/uploads/sites/1116/2022/07/cat-2-600x600.jpg">
-                <div class="subchild">
-                    <h5>OFFICE</h5>
-                    <p>11 Products</p>
+            </a>
+
+            <!-- OFFICE CARD -->
+            <a href="office.html" class="category-link">
+                <div class="child">
+                    <img
+                        src="https://websitedemos.net/furniture-shop-04/wp-content/uploads/sites/1116/2022/07/cat-2-600x600.jpg">
+                    <div class="subchild">
+                        <h5>OFFICE</h5>
+                        <p>11 Products</p>
+                    </div>
                 </div>
-            </div>
+            </a>
+
         </div>
+
     </section>
     <section id="product1" class="section-p1">
         <p>SHOP BY CATEGORY</p>
@@ -118,7 +150,7 @@
                         <div class="tooltip">Quick View</div>
                     </div>
                 </div>
-                <img src="featuredproducts/fp1.jpg" alt="">
+                <a href="product10.html"><img src="featuredproducts/fp1.jpg" alt=""></a>
                 <div class="des">
                     <span>Product Name 10</span>
                     <h5>$85.00 - $99.00</h5>
@@ -143,7 +175,7 @@
                         <div class="tooltip">Quick View</div>
                     </div>
                 </div>
-                <img src="./featuredproducts/fp2.jpg" alt="">
+                <a href="product7.html"><img src="./featuredproducts/fp2.jpg" alt=""></a>
                 <div class="des">
                     <span>Product Name 7</span>
                     <h5>$85.00 - $99.00</h5>
@@ -167,7 +199,7 @@
                         <div class="tooltip">Quick View</div>
                     </div>
                 </div>
-                <img src="./featuredproducts/fp3.jpg" alt="">
+                <a href="product1.html"><img src="./featuredproducts/fp3.jpg" alt=""></a>
                 <div class="des">
                     <span>Product Name 1</span>
                     <h5>$85.00 - $99.00</h5>
@@ -191,7 +223,7 @@
                         <div class="tooltip">Quick View</div>
                     </div>
                 </div>
-                <img src="./featuredproducts/fp4.jpg" alt="">
+                <a href="product3.html"><img src="./featuredproducts/fp4.jpg" alt=""></a>
                 <div class="des">
                     <span>Product Name 3</span>
                     <h5>$85.00 - $99.00</h5>
@@ -215,9 +247,9 @@
                         <div class="tooltip">Quick View</div>
                     </div>
                 </div>
-                <img src="featuredproducts/fp5.jpg" alt="">
+                <a href="product12.html"><img src="featuredproducts/fp5.jpg" alt=""></a>
                 <div class="des">
-                    <span>Product Name 11</span>
+                    <span>Product Name 12</span>
                     <h5>$85.00 - $99.00</h5>
                     <div class="circle">
                         <div class="color black" data-color="Black"></div>
@@ -239,9 +271,9 @@
                         <div class="tooltip">Quick View</div>
                     </div>
                 </div>
-                <img src="featuredproducts/fp6.jpg" alt="">
+                <a href="product11.html"><img src="featuredproducts/fp15.jpg" alt=""></a>
                 <div class="des">
-                    <span>Product Name 12</span>
+                    <span>Product Name 11</span>
                     <h5>$85.00 - $99.00</h5>
                     <div class="circle">
                         <div class="color black" data-color="Black"></div>
@@ -274,14 +306,17 @@
                 <div class="rating">
                     ★★★★★
                 </div>
-                <p>Lorem ipsum dolor sit <br> amet,consectetur <br>adipiscing elit. Ut elit<br> tellus, luctus nec<br> ullamcorper mattis.</p>
+                <p>Lorem ipsum dolor sit <br> amet,consectetur <br>adipiscing elit. Ut elit<br> tellus, luctus nec<br>
+                    ullamcorper mattis.</p>
                 <p id="cus">MARIA OLIVER</p>
             </div>
             <div class="child">
                 <div class="rating">
                     ★★★★★
                 </div>
-                <p>Cras vel pellentesque odio,<br> in vestibulum dolor. In <br>commodo ligula massa,<br> tristique fermentum enim <br>hendrerit faucibus. Etiam <br> facilisis justo sed tortor <br> vehicula mollis. Duis vel <br> vehicula diam.</p>
+                <p>Cras vel pellentesque odio,<br> in vestibulum dolor. In <br>commodo ligula massa,<br> tristique
+                    fermentum enim <br>hendrerit faucibus. Etiam <br> facilisis justo sed tortor <br> vehicula mollis.
+                    Duis vel <br> vehicula diam.</p>
                 <p id="cus">MARK JUSTIN</p>
             </div>
             <div class="child">
@@ -299,7 +334,7 @@
         <hr>
         <div class="main">
             <div class="child">
-                <ion-icon id="icon"name="car-outline"></ion-icon>
+                <ion-icon id="icon" name="car-outline"></ion-icon>
                 <h2>FAST DELIVERY</h2>
                 <p>Lorem ipsum dolor sit amet, consectetur<br> adipiscing elit. Ut elit tellus, luctus nec.</p>
             </div>
@@ -359,7 +394,61 @@
             </div>
         </div>
     </section>
-<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- SLIDING CART -->
+    <!-- CART OVERLAY (same structure used on product pages) -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true" style="display:none;">
+        <div class="cart-panel" role="dialog" aria-label="Shopping cart">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+            </div>
+
+            <!-- cartBody will be injected by JS -->
+            <div id="cartBody" class="cart-body">No products in the cart.</div>
+
+            <div class="cart-footer">
+                <div class="cart-foot-sub"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                <button class="cart-continue" id="viewCartBtn">View cart</button>
+                <button class="checkout" id="checkoutBtn">Checkout</button>
+                <a href="shopall.html" ><button class="continueshop">continue shopping</button></a>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script src="toggle.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="./index.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const badge = document.getElementById('cartCount');
+            if (!badge) return;
+            function readCart() {
+                try { return JSON.parse(localStorage.getItem('cart')) || []; }
+                catch (e) { return []; }
+            }
+            const cart = readCart();
+            const total = cart.reduce((s, i) => s + Number(i.qty || 0), 0);
+            badge.textContent = total;
+            // optionally hide when zero:
+            if (total === 0) badge.classList.add('hidden-zero');
+            else badge.classList.remove('hidden-zero');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const badge = document.getElementById('cartCount');
+            if (!badge) return;
+
+            let cart = [];
+            try { cart = JSON.parse(localStorage.getItem('cart')) || []; }
+            catch { }
+
+            const total = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+            badge.textContent = total;
+        });
+    </script>
 </body>
+
 </html>

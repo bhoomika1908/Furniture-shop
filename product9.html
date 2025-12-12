@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Name 9 – Furniture Shop</title>
+
+    <link rel="icon"
+        href="https://img.freepik.com/premium-vector/luxurious-furniture-logo-design-concept-vector-art-illustration_761413-36232.jpg?w=360" />
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Your main CSS (same as index) -->
+    <link rel="stylesheet" href="index.css" />
+
+    <!-- Product-page specific styles -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .header {
+            background-color: white;
+            border-bottom: 1px solid lightgray;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 18px;
+        }
+
+        #navbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        #navbar li {
+            list-style: none;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        #navbar li a {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+
+        #navbar li a:hover {
+            color: burlywood;
+            transform: scale(1.05);
+        }
+
+        #navbar li a:hover,
+        #navbar li a.active {
+            color: burlywood;
+        }
+
+        #navbar li a.active::after,
+        #navbar li a:hover::after {
+            content: "";
+            width: 30%;
+            height: 2px;
+            background: burlywood;
+            position: absolute;
+            bottom: -4px;
+            left: 5px;
+        }
+
+        /* cart toggle wrapper */
+        .cart-toggle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Ionicons are SVG-based — force size and ensure they are visible */
+        .cart-toggle ion-icon {
+            display: inline-block !important;
+            width: 22px !important;
+            height: 22px !important;
+            font-size: 22px !important;
+            /* used by some builds */
+            line-height: 1 !important;
+            vertical-align: middle !important;
+            /* color sets fill for many ionicons builds; use !important to override other rules */
+            color: #111 !important;
+            --ionicon-stroke-width: 32px;
+            /* prevents very thin stroke on some icons */
+        }
+
+        /* If the build uses svg fill property */
+        .cart-toggle ion-icon svg {
+            width: 22px !important;
+            height: 22px !important;
+            display: block !important;
+            fill: currentColor !important;
+            /* so color: #111 works */
+        }
+
+        /* badge */
+        .cart-count {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            display: inline-block;
+            background: #c9a03f;
+            color: #fff;
+            font-size: 11px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 6px;
+            border-radius: 999px;
+            line-height: 20px;
+            text-align: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+            font-weight: 700;
+        }
+
+        /* optional hover style */
+        .cart-toggle:hover .cart-count {
+            transform: scale(1.05);
+            transition: transform .12s ease;
+        }
+
+        /* =========================
+    Your product CSS (mostly unchanged)
+    ========================= */
+        .single-product-page {
+            max-width: 1200px;
+            margin: 50px auto 80px;
+            padding: 0 20px;
+            font-family: inherit;
+        }
+
+        .sp-breadcrumbs {
+            font-size: 14px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .sp-breadcrumbs a {
+            color: #777;
+            text-decoration: none;
+        }
+
+        .sp-breadcrumbs a:hover {
+            text-decoration: underline;
+        }
+
+        .sp-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: flex-start;
+            margin-top: 20px;
+        }
+
+        /* LEFT: IMAGES */
+        .sp-images-main {
+            background: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .sp-images-main img {
+            width: 100%;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .sp-images-main:hover img {
+            transform: scale(1.05);
+        }
+
+        .sp-thumbs {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .sp-thumb {
+            width: 70px;
+            height: 70px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            cursor: pointer;
+            background: #f5f5f5;
+            flex-shrink: 0;
+        }
+
+        .sp-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sp-thumb.sp-thumb-active {
+            border-color: #c9a03f;
+        }
+
+        /* RIGHT: INFO */
+        .sp-meta {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 4px;
+        }
+
+        .sp-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 6px 0 4px;
+        }
+
+        .sp-price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .sp-price {
+            font-size: 22px;
+            font-weight: 700;
+            color: #c9a03f;
+        }
+
+        .sp-free {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .sp-short-desc {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 18px;
+            max-width: 480px;
+        }
+
+        .sp-label {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: #777;
+            margin-bottom: 6px;
+        }
+
+        /* COLORS */
+        .sp-colors {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .sp-color-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            padding: 0;
+            background: transparent;
+            position: relative;
+        }
+
+        .sp-color-circle.black {
+            background: #000;
+        }
+
+        .sp-color-circle.brown {
+            background: #7b3f00;
+        }
+
+        .sp-color-circle.gold {
+            background: #c9a03f;
+        }
+
+        .sp-color-circle.sp-color-active {
+            border-color: #111;
+        }
+
+        .sp-color-circle::after {
+            content: attr(data-color);
+            position: absolute;
+            top: -26px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #000;
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            opacity: 0;
+            white-space: nowrap;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .sp-color-circle:hover::after {
+            opacity: 1;
+        }
+
+        /* QTY + ADD TO CART */
+        .sp-add-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 18px 0 22px;
+        }
+
+        .sp-qty {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+        }
+
+        .sp-qty button {
+            background: #f5f5f5;
+            border: none;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .sp-qty input {
+            width: 40px;
+            height: 32px;
+            border: none;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .sp-add-btn {
+            padding: 10px 26px;
+            border: none;
+            background: #333;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            cursor: pointer;
+        }
+
+        .sp-add-btn:hover {
+            background: #000;
+        }
+
+        .sp-sku {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 18px;
+        }
+
+        .sp-sku a {
+            color: #c9a03f;
+            text-decoration: none;
+        }
+
+        .sp-sku a:hover {
+            text-decoration: underline;
+        }
+
+        /* PAYMENT BOX */
+        .sp-payment-box {
+            margin-top: 8px;
+            padding: 18px 20px;
+            border-radius: 6px;
+            background: #fafafa;
+            border: 1px solid #e5e5e5;
+        }
+
+        .sp-payment-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .sp-payment-icons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .sp-card-logo {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 4px;
+            background: #fff;
+            border: 1px solid #ddd;
+        }
+
+        .sp-card-logo.visa {
+            background: #1a1f71;
+            color: #fff;
+            border-color: #1a1f71;
+        }
+
+        .sp-card-logo.mc {
+            background: linear-gradient(90deg, #eb001b, #f79e1b);
+            color: #fff;
+            border: none;
+        }
+
+        .sp-card-logo.amex {
+            background: #2e77bb;
+            color: #fff;
+            border-color: #2e77bb;
+        }
+
+        .sp-card-logo.disc {
+            background: #f47216;
+            color: #fff;
+            border-color: #f47216;
+        }
+
+        .sp-benefits {
+            list-style: none;
+            padding-left: 0;
+            font-size: 13px;
+            color: #555;
+        }
+
+        .sp-benefits li::before {
+            content: "✔";
+            margin-right: 6px;
+            color: #c9a03f;
+        }
+
+        /* LOWER CONTENT SECTIONS */
+        .sp-sections {
+            max-width: 1200px;
+            margin: 0 auto 70px;
+            padding: 0 20px;
+            font-family: inherit;
+        }
+
+        .sp-section-block {
+            margin-bottom: 40px;
+        }
+
+        .sp-section-label {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #c9a03f;
+            margin-bottom: 8px;
+        }
+
+        .sp-section-heading {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .sp-section-text {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .sp-two-cols {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .sp-list {
+            list-style: none;
+            padding-left: 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .sp-list li::before {
+            content: "✔";
+            margin-right: 8px;
+            color: #c9a03f;
+        }
+
+        /* RELATED PRODUCTS */
+        .sp-related {
+            max-width: 1200px;
+            margin: 0 auto 110px;
+            padding: 0 20px 40px;
+        }
+
+        .sp-related-title {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .sp-related-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .sp-related-card {
+            text-decoration: none;
+            color: inherit;
+            background: #f5f5f5;
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .sp-related-card img {
+            width: 100%;
+            display: block;
+        }
+
+        .sp-related-card h4 {
+            font-size: 14px;
+            margin: 10px 0 4px;
+        }
+
+        .sp-related-card p {
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        /* STICKY BOTTOM BAR */
+        .sp-bar {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #fff;
+            border-top: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 20px;
+            z-index: 999;
+            font-family: inherit;
+        }
+
+        .sp-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .sp-bar-thumb {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #f5f5f5;
+            flex-shrink: 0;
+        }
+
+        .sp-bar-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sp-bar-name {
+            font-weight: 600;
+        }
+
+        .sp-bar-price {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .sp-bar button {
+            padding: 8px 20px;
+            border: none;
+            background: #000;
+            color: #fff;
+            text-transform: uppercase;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .sp-title,
+        .sp-price-row,
+        .sp-meta,
+        .sp-short-desc {
+            position: static !important;
+        }
+
+        /* image blocks in FEATURES / CARE sections */
+        .sp-img-block img {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .sp-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .sp-two-cols {
+                grid-template-columns: 1fr;
+            }
+
+            .sp-related-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .sp-related-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: flex;
+            justify-content: flex-end;
+            align-items: stretch;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s;
+            z-index: 2000;
+        }
+
+        /* visible when open */
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* panel sliding from right */
+        .cart-panel {
+            width: 380px;
+            max-width: 95vw;
+            height: 100%;
+            background: #fff;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+            transform: translateX(100%);
+            transition: transform 0.28s cubic-bezier(.2, .8, .2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* slide in when open */
+        .cart-overlay.open .cart-panel {
+            transform: translateX(0);
+        }
+
+        /* header / body / footer */
+        .cart-header {
+            padding: 18px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+        }
+
+        .cart-header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .cart-close {
+            background: none;
+            border: 1px solid #ddd;
+            padding: 6px 12px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .cart-body {
+            padding: 18px;
+            flex: 1;
+            overflow-y: auto;
+            display: block;
+            color: #444;
+        }
+
+        /* empty cart message */
+        #cartEmptyMsg {
+            color: #777;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        /* cart item */
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .cart-item img {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #f3f6f7;
+        }
+
+        .cart-item .meta {
+            flex: 1;
+        }
+
+        .cart-item .meta b {
+            display: block;
+            font-size: 14px;
+        }
+
+        .cart-item .qtybox {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* footer area controls */
+        /* ---------- Cart footer / subtotal / CTA buttons ---------- */
+
+        /* ensure cart-panel uses right sizing (keeps layout identical to reference) */
+        .cart-panel {
+            width: 380px;
+            max-width: 95vw;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+        }
+
+        /* cart body grows; footer stuck to bottom */
+        .cart-body {
+            padding: 18px;
+            flex: 1 1 auto;
+            overflow-y: auto;
+            color: #444;
+        }
+
+        /* footer container */
+        .cart-footer {
+            padding: 18px;
+            border-top: 1px solid #eee;
+            background: #fff;
+            flex-shrink: 0;
+        }
+
+        /* subtotal row (label left, amount right) */
+        .cart-foot-sub {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 16px;
+            color: #111;
+        }
+
+        /* amount style */
+        #cartSubtotal {
+            font-weight: 700;
+        }
+
+        /* big primary button: View Cart / Continue Shopping -> black block style */
+        .cart-continue,
+        .checkout,
+        #checkoutBtn,
+        .btn-primary {
+            display: block;
+            /* full width */
+            width: 100%;
+            padding: 14px 18px;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border-radius: 2px;
+            cursor: pointer;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        /* view cart style (white background with black border in your reference uses black fill for both —
+   here we make both black blocks; if you want first one white with border, see commented alternative below) */
+        .cart-continue {
+            background: #111;
+            color: #fff;
+            margin-bottom: 12px;
+            box-shadow: none;
+        }
+
+        /* checkout button — identical heavy style */
+        .checkout {
+            background: #111;
+            color: #fff;
+        }
+
+        /* hover styles */
+        .cart-continue:hover,
+        .checkout:hover {
+            background: #000;
+        }
+
+        /* optional: small subtle top divider to visually match reference */
+        .cart-footer::before {
+            content: "";
+            display: block;
+            height: 1px;
+            background: #eee;
+            margin: -18px 0 12px 0;
+            /* pulls divider to top of footer */
+        }
+
+        /* For very small viewports make panel wider (full screen) */
+        @media (max-width: 900px) {
+            .cart-panel {
+                width: 100%;
+            }
+        }
+
+        /* ---------- Accessibility / focus ---------- */
+        .cart-continue:focus,
+        .checkout:focus,
+        #checkoutBtn:focus {
+            outline: 3px solid rgba(201, 160, 63, 0.25);
+            outline-offset: 2px;
+        }
+
+
+        /* responsive: full width on small screens */
+        @media (max-width: 900px) {
+            .cart-panel {
+                width: 100%;
+            }
+        }
+
+        /* utility classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER (same as index.html) -->
+    <section class="header">
+        <a class="active" href="index.html"><img src="./logo.png" class="logo" /></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="shopall.html">SHOP ALL</a></li>
+                <li><a href="decor.html">DECOR</a></li>
+                <li><a href="office.html">OFFICE</a></li>
+                <li><a href="#"><ion-icon name="search-outline"></ion-icon></a></li>
+                <li><a href="story.html">STORY</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="trackorder.html">TRACK ORDER</a></li>
+                <li><a href="help.html">HELP</a></li>
+                <li><a href="login.html">LOGIN</a></li>
+                <li>
+                    <a href="#" class="cart-toggle" aria-label="Open cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- MAIN PRODUCT CONTENT -->
+    <main id="main" class="single-product-page"
+    data-product-id="product-9" data-product-price="85.00"
+        data-product-title="Product Name 9">
+        <div class="sp-breadcrumbs">
+            <a href="index.html">Home</a> / <a href="shopall.html">Living room</a> / Product Name 9
+        </div>
+
+        <div class="sp-layout">
+            <!-- LEFT: IMAGES -->
+            <div>
+                <div class="sp-images-main">
+                    <img id="spMainImage" src="featuredproducts/fp14.jpg" alt="Product Name 9" />
+                </div>
+                <div class="sp-thumbs">
+                    <div class="sp-thumb" data-img="./extraimagesfolder/image91.jpg">
+                        <img src="./extraimagesfolder/image91.jpg" alt="" />
+                    </div>
+                    <div class="sp-thumb" data-img="extraimagesfolder/image92.jpg">
+                        <img src="./extraimagesfolder/image92.jpg" alt="" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: INFO -->
+            <div>
+                <div class="sp-meta">Bedroom, Decor, Office</div>
+                <h1 class="sp-title">Product Name 9</h1>
+                <div class="sp-price-row">
+                    <span class="sp-price">$85.00 – $99.00</span>
+                    <span class="sp-free">&amp; Free Shipping</span>
+                </div>
+
+                <p class="sp-short-desc">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum erat leo, id pulvinar lorem
+                    maximus sit amet. Quisque nec ligula at ipsum sagittis posuere. Donec faucibus gravida vulputate.
+                </p>
+
+                <div class="sp-label">Colors</div>
+                <div class="sp-colors">
+                    <button class="sp-color-circle black sp-color-active" data-color="Black"
+                        data-img="extraimagesfolder/image92.jpg"></button>
+                    <button class="sp-color-circle brown" data-color="Brown"
+                        data-img="extraimagesfolder/image91.jpg"></button>
+                    <button class="sp-color-circle gold" data-color="Gold" data-img="featuredproducts/fp14.jpg"></button>
+                </div>
+
+                <div class="sp-add-row">
+                    <div class="sp-qty">
+                        <button type="button" id="spMinus">-</button>
+                        <input type="text" id="spQty" value="1" />
+                        <button type="button" id="spPlus">+</button>
+                    </div>
+                    <button class="sp-add-btn" id="spAddCart">Add to cart</button>
+                </div>
+
+                <div class="sp-sku">
+                    SKU: N/A &nbsp;&nbsp; Categories:
+                    <a href="shopall.html">Bedroom</a>,
+                    <a href="decor.html">Decor</a>,
+                    <a href="office.html">Office</a>,
+                    <a href="shopall.html">Living room</a>
+                </div>
+
+                <div class="sp-payment-box">
+                    <div class="sp-payment-title">Guaranteed Safe Checkout</div>
+                    <div class="sp-payment-icons">
+                        <span class="sp-card-logo visa">VISA</span>
+                        <span class="sp-card-logo mc">MASTERCARD</span>
+                        <span class="sp-card-logo amex">AMEX</span>
+                        <span class="sp-card-logo disc">DISCOVER</span>
+                    </div>
+                    <ul class="sp-benefits">
+                        <li>No-Risk Money Back Guarantee!</li>
+                        <li>No Hassle Refunds</li>
+                        <li>Secure Payments</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- LOWER SECTIONS (DESCRIPTION, FEATURES, CARE, WARRANTY) -->
+    <section class="sp-sections">
+        <div class="sp-section-block">
+            <div class="sp-section-label">Description</div>
+            <div class="sp-section-heading">A few words about the product</div>
+            <div class="sp-section-text">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent leo magna, faucibus sit amet pulvinar
+                in, varius ut tortor. Vivamus vel justo vitae tellus facilisis mollis. Morbi placerat congue elit,
+                vitae porta magna vehicula sed.
+            </div>
+        </div>
+
+        <!-- FEATURES with image on right -->
+        <div class="sp-section-block">
+            <div class="sp-section-label">Features</div>
+            <div class="sp-two-cols">
+                <!-- LEFT: text + list -->
+                <div>
+                    <div class="sp-section-text">
+                        Ut at ante diam. Vestibulum tincidunt lacus quis odio iaculis, nec iaculis ipsum hendrerit.
+                        Curabitur nec fringilla sem. Nullam at diam et ligula tincidunt luctus. Ut fringilla vitae
+                        orci eget suscipit. Etiam ultricies justo ac feugiat dignissim. Suspendisse in ultrices massa.
+                    </div>
+                    <ul class="sp-list" style="margin-top: 16px;">
+                        <li>Etiam eu tortor tempor, malesuada</li>
+                        <li>Nunc vitae erat sit amet neque varius consequat</li>
+                        <li>Lorem ipsum dolor sit amet</li>
+                    </ul>
+                </div>
+
+                <!-- RIGHT: image -->
+                <div class="sp-img-block">
+                    <img src="https://av.sc.com/bn/content/images/bn-invest-terms-and-conditions-400x-400y.jpg"
+                        alt="Minimal desk and decor" />
+                </div>
+            </div>
+        </div>
+
+        <!-- CARE INSTRUCTIONS with image on left -->
+        <div class="sp-section-block">
+            <div class="sp-section-label">Care Instructions</div>
+            <div class="sp-two-cols">
+                <!-- LEFT: big image -->
+                <div class="sp-img-block">
+                    <img src="https://images.unsplash.com/photo-1594614271360-0ed9a570ae15?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwcm9maWxlLXBhZ2V8MTh8fHxlbnwwfHx8fHw%3D"
+                        alt="Workspace setup" />
+                </div>
+
+                <!-- RIGHT: list + note -->
+                <div>
+                    <ul class="sp-list">
+                        <li>Vivamus lobortis posuere ante</li>
+                        <li>Morbi nisi diam, cursus non ultricies non</li>
+                        <li>Lorem ipsum dolor sit amet</li>
+                    </ul>
+                    <div class="sp-section-text" style="margin-top: 16px;">
+                        <strong>NOTE:</strong> Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus,
+                        luctus nec ullamcorper mattis, pulvinar dapibus leo.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sp-section-block">
+            <div class="sp-section-label">Warranty</div>
+            <div class="sp-two-cols">
+                <div class="sp-section-text">
+                    In ex nisi, viverra in condimentum in, volutpat vel quam maximus. Proin vestibulum erat leo, id
+                    pulvinar lorem maximus sit amet. Quisque mauris sem, sagittis sed blandit eu, varius a tortor.
+                </div>
+                <ul class="sp-list">
+                    <li>Nisi diam cursus non ultricies</li>
+                    <li>Fusce convallis eget enim nec placerat</li>
+                    <li>Vivamus est urna, pellentesque eu luctus</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELATED PRODUCTS (same category) -->
+    <section class="sp-related">
+        <h2 class="sp-related-title">Related Products</h2>
+        <div class="sp-related-grid">
+            <a href="product8.html" class="sp-related-card">
+                <img src="featuredproducts/fp1.jpg" alt="Product Name 8" />
+                <h4>Product Name 8</h4>
+                <p>$85.00 – $99.00</p>
+            </a>
+            <a href="product13.html" class="sp-related-card">
+                <img src="featuredproducts/fp6.jpg" alt="Product Name 13" />
+                <h4>Product Name 13</h4>
+                <p>$85.00 – $99.00</p>
+            </a>
+            <a href="product14.html" class="sp-related-card">
+                <img src="featuredproducts/fp8.jpg" alt="Product Name 14" />
+                <h4>Product Name 14</h4>
+                <p>$85.00 – $99.00</p>
+            </a>
+            <a href="product15.html" class="sp-related-card">
+                <img src="featuredproducts/fp9.jpg" alt="Product Name 15" />
+                <h4>Product Name 15</h4>
+                <p>$85.00 – $99.00</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER (same as index.html) -->
+    <section id="footer">
+        <div class="main">
+            <div class="child1">
+                <h2>FURNITURE</h2>
+                <p>SHOP</p>
+            </div>
+            <div class="child2">
+                <h2>LINKS</h2>
+                <p>Story</p>
+                <p>Contact</p>
+                <p>Track</p>
+                <p>Help</p>
+            </div>
+            <div class="child3">
+                <h2>CATEGORY</h2>
+                <p>Bedroom(6)</p>
+                <p>Decor(9)</p>
+                <p>Living Room(6)</p>
+                <p>Office(11)</p>
+            </div>
+            <div class="child4">
+                <h2>SUBSCRIBE</h2>
+                <input type="email" placeholder="Your email address...." />
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <hr />
+        <div class="main2">
+            <div class="child5">
+                <p>Copyright © 2025 Furniture Shop | Powered by Furniture Shop</p>
+            </div>
+            <div class="child6">
+                <ion-icon id="icon" name="logo-facebook"></ion-icon>
+                <ion-icon id="icon" name="logo-youtube"></ion-icon>
+                <ion-icon id="icon" name="logo-instagram"></ion-icon>
+                <ion-icon id="icon" name="logo-twitter"></ion-icon>
+            </div>
+        </div>
+    </section>
+
+    <!-- CART OVERLAY (same as index.html) -->
+    
+    <!-- STICKY BOTTOM BAR -->
+    <div class="sp-bar">
+        <div class="sp-bar-left">
+            <div class="sp-bar-thumb">
+                <img src="featuredproducts/fp14.jpg" alt="" />
+            </div>
+            <div>
+                <div class="sp-bar-name">Product Name 9</div>
+            </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px">
+            <div class="sp-bar-price">$85.00 – $99.00</div>
+            <a href="#main"><button type="button">Select Options</button></a>
+        </div>
+    </div>
+
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="cart-close" id="cartClose">&times;</button>
+            </div>
+            <div class="cart-body">No products in the cart.</div>
+            <div class="cart-footer">
+                <button class="cart-continue" id="cartContinue">CONTINUE SHOPPING</button>
+                <button class="checkout" id="checkoutBtn">Checkout</button>
+                <a href="shopall.html" ><button class="continueshop">continue shopping</button></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Your JS files -->
+    <script src="toggle.js"></script>
+    <script src="index.js"></script>
+    <script src="product.js"></script>
+
+    <!-- Product page JS -->
+    <script>
+        // Thumbnail click → change main image
+        document.addEventListener('DOMContentLoaded', () => {
+            const badge = document.getElementById('cartCount');
+            if (!badge) return;
+            function readCart() {
+                try { return JSON.parse(localStorage.getItem('cart')) || []; }
+                catch (e) { return []; }
+            }
+            const cart = readCart();
+            const total = cart.reduce((s, i) => s + Number(i.qty || 0), 0);
+            badge.textContent = total;
+            // optionally hide when zero:
+            if (total === 0) badge.classList.add('hidden-zero');
+            else badge.classList.remove('hidden-zero');
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const badge = document.getElementById('cartCount');
+            if (!badge) return;
+
+            let cart = [];
+            try { cart = JSON.parse(localStorage.getItem('cart')) || []; }
+            catch { }
+
+            const total = cart.reduce((sum, item) => sum + Number(item.qty || 0), 0);
+            badge.textContent = total;
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Checkout - Furniture Shop</title>
+    <link rel="stylesheet" href="index.css" />
+    <style>
+        /* page specific styles (keeps look consistent with your site) */
+        .container {
+            max-width: 1100px;
+            margin: 110px auto;
+            padding: 0 20px;
+            font-family: inherit
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 18px
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 30px;
+            align-items: start
+        }
+
+        .form-box {
+            background: #fff;
+            padding: 18px;
+            border: 1px solid #eee;
+            border-radius: 6px
+        }
+
+        .form-row {
+            margin-bottom: 12px
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e6e6e6;
+            border-radius: 4px;
+            box-sizing: border-box
+        }
+
+        label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 6px
+        }
+
+        .summary {
+            background: #fafafa;
+            padding: 18px;
+            border: 1px solid #eee;
+            border-radius: 6px
+        }
+
+        .summary .line {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0
+        }
+
+        .btn {
+            background: #111;
+            color: #fff;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 700;
+            text-transform: uppercase
+        }
+
+        .note {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 10px
+        }
+    </style>
+</head>
+
+<body>
+    <!-- header (reuse your header markup) -->
+    <section class="header">
+        <a href="index.html"><img src="./logo.png" style="height:36px"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="shopall.html">SHOP ALL</a></li>
+                <li><a href="decor.html">DECOR</a></li>
+                <li><a href="office.html">OFFICE</a></li>
+                <li>
+                    <a href="#" class="cart-toggle" aria-label="Open cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="container">
+        <h1>Checkout</h1>
+
+        <div class="two-col">
+            <div class="form-box">
+                <div style="font-weight:700;margin-bottom:8px">Contact</div>
+                <div class="form-row">
+                    <input id="email" type="email" placeholder="Email Address" />
+                </div>
+
+                <div style="font-weight:700;margin-top:12px;margin-bottom:8px">Billing details</div>
+                <div class="form-row">
+                    <input id="firstName" placeholder="First name" />
+                </div>
+                <div class="form-row">
+                    <input id="lastName" placeholder="Last name" />
+                </div>
+
+                <div class="form-row">
+                    <select id="country">
+                        <option value="India" selected>India</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <input id="address" placeholder="Street address" />
+                </div>
+
+                <div class="form-row">
+                    <input id="apt" placeholder="Apartment, suite, unit, etc. (optional)" />
+                </div>
+
+                <div class="form-row" style="display:flex;gap:10px">
+                    <input id="city" placeholder="Town / City" style="flex:1" />
+                    <select id="state" style="flex:1"></select>
+                    <input id="zip" placeholder="PIN Code" style="flex:1" />
+                </div>
+
+                <div class="form-row">
+                    <input id="phone" placeholder="Phone" />
+                </div>
+
+                <div style="margin-top:12px"><strong>Payment</strong></div>
+                <div class="form-row">
+                    <label><input type="radio" name="pay" value="bank" checked /> Direct bank transfer</label>
+                </div>
+                <div class="form-row">
+                    <label><input type="radio" name="pay" value="cod" /> Cash on delivery</label>
+                </div>
+
+                <div style="margin-top:18px">
+                    <!-- NOTE: demo behavior — no validation and order will not be sent to any server -->
+                    <button id="placeOrder" class="btn">Place Order</button>
+                </div>
+            </div>
+
+            <div>
+                <div class="summary">
+                    <h3>Your Order</h3>
+                    <div id="orderItems"></div>
+                    <div class="line"><strong>Subtotal</strong>
+                        <div id="summarySubtotal">$0.00</div>
+                    </div>
+                    <div class="line" style="font-size:18px;font-weight:700"><strong>Total</strong>
+                        <div id="summaryTotal">$0.00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART OVERLAY (same structure used on product pages) -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true" style="display:none;">
+        <div class="cart-panel" role="dialog" aria-label="Shopping cart">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+            </div>
+
+            <!-- cartBody will be injected by JS -->
+            <div id="cartBody" class="cart-body">No products in the cart.</div>
+
+            <div class="cart-footer">
+                <div class="cart-foot-sub"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                <button class="cart-continue" id="viewCartBtn">View cart</button>
+                <button class="checkout" id="checkoutBtn">Checkout</button>
+                <a href="shopall.html" ><button class="continueshop">continue shopping</button></a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        // All India states + UTs (used for dropdown)
+        const INDIAN_STATES = [
+            "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat", "Haryana",
+            "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya",
+            "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh",
+            "Uttarakhand", "West Bengal",
+            // Union Territories
+            "Andaman and Nicobar Islands", "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi",
+            "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
+        ];
+
+        // Insert states into select
+        const stateSelect = document.getElementById('state');
+        INDIAN_STATES.forEach(s => {
+            const opt = document.createElement('option');
+            opt.value = s; opt.textContent = s;
+            stateSelect.appendChild(opt);
+        });
+
+        // cart helpers (localStorage-based cart)
+        function readCart() { try { return JSON.parse(localStorage.getItem('cart')) || []; } catch (e) { return []; } }
+        function writeCart(c) { localStorage.setItem('cart', JSON.stringify(c)); }
+
+        function format(n) { return '$' + Number(n || 0).toFixed(2); }
+
+        // render cart summary in right column
+        function renderSummary() {
+            const cart = readCart();
+            const container = document.getElementById('orderItems');
+            container.innerHTML = '';
+            if (!cart.length) { container.innerHTML = '<div>Your cart is empty</div>'; document.getElementById('summarySubtotal').textContent = format(0); document.getElementById('summaryTotal').textContent = format(0); return; }
+            let sub = 0;
+            cart.forEach(it => {
+                const line = document.createElement('div');
+                line.style.display = 'flex'; line.style.justifyContent = 'space-between'; line.style.alignItems = 'center'; line.style.padding = '8px 0';
+                line.innerHTML = `<div style="display:flex;align-items:center;gap:12px"><img src="${it.img}" style="width:64px;height:64px;object-fit:cover;border-radius:6px"><div><div style="font-weight:700">${it.title} - ${it.color}</div><div style="font-size:13px;color:#666">${it.qty} × ${format(it.price)}</div></div></div><div style="font-weight:700">${format(it.price * it.qty)}</div>`;
+                container.appendChild(line);
+                sub += it.price * it.qty;
+            });
+            document.getElementById('summarySubtotal').textContent = format(sub);
+            document.getElementById('summaryTotal').textContent = format(sub);
+        }
+
+        // On "Place Order" click: create fake order, clear cart, save order to localStorage and redirect to thankyou.html
+        document.getElementById('placeOrder').addEventListener('click', () => {
+            // collect form values (no validation required)
+            const order = {
+                id: 'ORD' + Math.floor(Math.random() * 900000 + 1000), // fake order id
+                date: new Date().toISOString(),
+                contact: document.getElementById('email').value || '',
+                billing: {
+                    firstName: document.getElementById('firstName').value || '',
+                    lastName: document.getElementById('lastName').value || '',
+                    address: document.getElementById('address').value || '',
+                    apt: document.getElementById('apt').value || '',
+                    city: document.getElementById('city').value || '',
+                    state: document.getElementById('state').value || '',
+                    zip: document.getElementById('zip').value || '',
+                    phone: document.getElementById('phone').value || ''
+                },
+                paymentMethod: (document.querySelector('input[name="pay"]:checked') || { value: 'bank' }).value,
+                items: readCart(),
+            };
+
+            // compute totals
+            order.subtotal = order.items.reduce((s, i) => s + (i.price * i.qty), 0);
+            order.total = order.subtotal;
+
+            // Save order snapshot to localStorage (thankyou page will read this)
+            localStorage.setItem('lastOrder', JSON.stringify(order));
+
+            // Empty the cart (as requested)
+            localStorage.removeItem('cart');
+
+            // Redirect to thank you page
+            location.href = 'thankyou.html';
+        });
+
+        // initial render
+        renderSummary();
+    </script>
+</body>
+
+</html>

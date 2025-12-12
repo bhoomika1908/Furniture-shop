@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Help – Furniture Shop</title>
+    <link rel="stylesheet" href="index.css">
+
+    <link rel="icon"
+        href="https://img.freepik.com/premium-vector/luxurious-furniture-logo-design-concept-vector-art-illustration_761413-36232.jpg?w=360" />
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+                sans-serif;
+            background: #ffffff;
+        }
+
+        /* HEADER / NAVBAR (same as other pages) */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5px;
+            background: #fff;
+            border-bottom: 1px solid lightgray;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        #navbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        #navbar li {
+            list-style: none;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        #navbar li a {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+
+        #navbar li a:hover {
+            color: burlywood;
+            transform: scale(1.05);
+        }
+
+        #navbar li a:hover,
+        #navbar li a.active {
+            color: burlywood;
+        }
+
+        #navbar li a.active::after,
+        #navbar li a:hover::after {
+            content: "";
+            width: 30%;
+            height: 2px;
+            background: burlywood;
+            position: absolute;
+            bottom: -4px;
+            left: 5px;
+        }
+
+
+        /* HERO + CARDS (READY TO HELP) */
+        .help-hero {
+            background: #f4f4f4;
+            text-align: center;
+            padding: 120px 10% 40px;
+        }
+
+        .help-hero small {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999;
+        }
+
+        .help-hero h1 {
+            margin-top: 16px;
+            font-size: 56px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .help-line {
+            width: 60px;
+            height: 2px;
+            background: #c7b199;
+            margin: 24px auto 0;
+        }
+
+        .help-cards {
+            background: #f4f4f4;
+            padding: 40px 10% 120px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .help-card {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .help-card-icon {
+            font-size: 38px;
+            margin-bottom: 25px;
+            color: #c7a282;
+        }
+
+        .help-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .help-card p {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .help-card a {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #c7a282;
+            text-decoration: none;
+        }
+
+        .help-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* FAQ SECTION */
+        .faq-section {
+            background: #ffffff;
+            padding: 120px 10% 120px;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .faq-header small {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999;
+        }
+
+        .faq-header h2 {
+            margin-top: 16px;
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .faq-line {
+            width: 60px;
+            height: 2px;
+            background: #c7b199;
+            margin: 24px auto 0;
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin: 0 auto;
+            border: 1px solid #eee;
+            border-top: none;
+        }
+
+        .faq-item {
+            border-top: 1px solid #eee;
+            background: #fff;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            font-size: 20px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .faq-question span {
+            font-size: 26px;
+            font-weight: 400;
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 18px 24px 24px;
+            font-size: 14px;
+            line-height: 1.8;
+            color: #555;
+            background: #fff;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question {
+            background: #fdf6f0;
+            color: #c7a282;
+        }
+
+        /* BOTTOM FIXED BACKGROUND SECTION */
+        .help-bottom {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5),
+                    rgba(0, 0, 0, 0.5)),
+                url("https://about.fb.com/wp-content/uploads/2025/10/Meta-Privacy-Update_Header.jpg?w=1200");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+        }
+
+        .help-bottom-inner {
+            max-width: 600px;
+        }
+
+        .help-bottom-line {
+            width: 40px;
+            height: 2px;
+            background: #ffffff;
+            margin: 0 auto 20px;
+        }
+
+        .help-bottom h2 {
+            font-size: 40px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .help-bottom button {
+            padding: 12px 32px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: #c7a282;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .help-bottom button:hover {
+            background: #b08a69;
+        }
+
+        /* FOOTER (same as other pages) */
+        #footer {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #footer .main {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: center;
+            background-color: rgba(36, 35, 35, 0.1);
+            padding: 50px;
+        }
+
+        #footer .main .child1,
+        #footer .main .child2,
+        #footer .main .child3,
+        #footer .main .child4 {
+            padding: 30px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #footer .main .child4 input {
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        #footer .main .child4 button {
+            padding: 8px 16px;
+            background: #000;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        #footer .main2 {
+            background: rgba(36, 35, 35, 0.1);
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 80px;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <section class="header">
+        <a href="index.html">
+            <img src="./logo.png" class="logo">
+        </a>
+        <div>
+            <ul id="navbar">
+                <li><a href="shopall.html">SHOP ALL</a></li>
+                <li><a href="decor.html">DECOR</a></li>
+                <li><a href="office.html">OFFICE</a></li>
+                <li><a href="#"><ion-icon name="search-outline"></ion-icon></a></li>
+                <li><a href="story.html">STORY</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+                <li><a href="trackorder.html">TRACK ORDER</a></li>
+                <li><a href="help.html" class="active">HELP</a></li>
+                <li><a href="login.html">LOGIN</a></li>
+                <li>
+                    <a href="#" class="cart-toggle" aria-label="Open cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </section>
+
+    <!-- READY TO HELP -->
+    <section class="help-hero">
+        <small>24/7 SUPPORT</small>
+        <h1>READY TO HELP</h1>
+        <div class="help-line"></div>
+    </section>
+
+    <!-- HELP CARDS -->
+    <section class="help-cards">
+        <div class="help-card">
+            <div class="help-card-icon"><ion-icon name="person-circle-outline"></ion-icon></div>
+            <h3>ACCOUNT PRIVACY</h3>
+            <p>Quisque a pharetra quam. Donec et risus sem. Etiam sollicitudin leo eu gravida.</p>
+            <a href="#">PRIVACY POLICY →</a>
+        </div>
+
+        <div class="help-card">
+            <div class="help-card-icon"><ion-icon name="headset-outline"></ion-icon></div>
+            <h3>SUPPORT SPECIALIST</h3>
+            <p>Quisque a pharetra quam. Donec et risus sem. Etiam sollicitudin leo eu gravida.</p>
+            <a href="#">CONTACT US →</a>
+        </div>
+
+        <div class="help-card">
+            <div class="help-card-icon"><ion-icon name="star-outline"></ion-icon></div>
+            <h3>SELLER STANDARDS</h3>
+            <p>Quisque a pharetra quam. Donec et risus sem. Etiam sollicitudin leo eu gravida.</p>
+            <a href="#">LEARN MORE →</a>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+        <div class="faq-header">
+            <small>FAQ</small>
+            <h2>FIND ANSWERS</h2>
+            <div class="faq-line"></div>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item active">
+                <div class="faq-question">
+                    <div>How do I know that my products lorem ipsum dolor sit?</div>
+                    <span>−</span>
+                </div>
+                <div class="faq-answer">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent dapibus dignissim turpis nec
+                    interdum.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div>Where can I see my invoices?</div>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">You can see invoices in My Account section.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div>Can I compare prices?</div>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">Yes, you can compare items inside wishlist/cart.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div>Are there any surcharges?</div>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">Some express deliveries may have extra charges.</div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <div>Where can I check order status?</div>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">Check order status in Track Order page.</div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FIXED BACKGROUND SECTION -->
+    <section class="help-bottom">
+        <div class="help-bottom-inner">
+            <div class="help-bottom-line"></div>
+            <h2>STILL NEED HELP?</h2>
+            <button onclick="location.href='contact.html'">CONTACT US</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section id="footer">
+        <div class="main">
+            <div class="child1">
+                <h2>FURNITURE</h2>
+                <p>SHOP</p>
+            </div>
+            <div class="child2">
+                <h2>LINKS</h2>
+                <p>Story</p>
+                <p>Contact</p>
+                <p>Track</p>
+                <p>Help</p>
+            </div>
+            <div class="child3">
+                <h2>CATEGORY</h2>
+                <p>Bedroom (6)</p>
+                <p>Decor (9)</p>
+                <p>Living Room (6)</p>
+                <p>Office (11)</p>
+            </div>
+            <div class="child4">
+                <h2>SUBSCRIBE</h2>
+                <input type="email" placeholder="Your email address....">
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <hr />
+        <div class="main2">
+            <div class="child5">
+                <p>Copyright © 2025 Furniture Shop | Powered by Furniture Shop</p>
+            </div>
+            <div class="child6">
+                <ion-icon id="icon" name="logo-facebook"></ion-icon>
+                <ion-icon id="icon" name="logo-youtube"></ion-icon>
+                <ion-icon id="icon" name="logo-instagram"></ion-icon>
+                <ion-icon id="icon" name="logo-twitter"></ion-icon>
+            </div>
+        </div>
+    </section>
+    <!-- CART OVERLAY (same structure used on product pages) -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true" style="display:none;">
+        <div class="cart-panel" role="dialog" aria-label="Shopping cart">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+            </div>
+
+            <!-- cartBody will be injected by JS -->
+            <div id="cartBody" class="cart-body">No products in the cart.</div>
+
+            <div class="cart-footer">
+                <div class="cart-foot-sub"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                <button class="cart-continue" id="viewCartBtn">View cart</button>
+                <button class="checkout" id="checkoutBtn">Checkout</button>
+                <a href="shopall.html" ><button class="continueshop">continue shopping</button></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="toggle.js"></script>
+    <script src="index.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

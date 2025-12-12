@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact – Furniture Shop</title>
+    <link rel="stylesheet" href="index.css">
+
+    <link rel="icon"
+        href="https://img.freepik.com/premium-vector/luxurious-furniture-logo-design-concept-vector-art-illustration_761413-36232.jpg?w=360" />
+
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            width: 100%;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+                sans-serif;
+            background: #ffffff;
+        }
+
+        /* HEADER / NAVBAR (same as story page) */
+        .header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 5px;
+            background: #fff;
+            border-bottom: 1px solid lightgray;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        #navbar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        #navbar li {
+            list-style: none;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        #navbar li a {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a1a;
+            transition: all 0.3s ease;
+        }
+
+        #navbar li a:hover {
+            color: burlywood;
+            transform: scale(1.05);
+        }
+
+        #navbar li a:hover,
+        #navbar li a.active {
+            color: burlywood;
+        }
+
+        #navbar li a.active::after,
+        #navbar li a:hover::after {
+            content: "";
+            width: 30%;
+            height: 2px;
+            background: burlywood;
+            position: absolute;
+            bottom: -4px;
+            left: 5px;
+        }
+
+
+        /* CONTACT HERO */
+        .contact-hero {
+            background: #f4f4f4;
+            text-align: center;
+            padding: 120px 10% 80px;
+        }
+
+        .contact-hero small {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999;
+        }
+
+        .contact-hero h1 {
+            margin-top: 16px;
+            font-size: 56px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .contact-line {
+            width: 60px;
+            height: 2px;
+            background: #c7b199;
+            margin: 24px auto 0;
+        }
+
+        /* CONTACT CARDS */
+        .contact-cards {
+            background: #f4f4f4;
+            padding: 40px 10% 120px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .contact-card {
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-card-icon {
+            font-size: 50px;
+            margin-bottom: 30px;
+            color: #c7a282;
+        }
+
+        .contact-card h3 {
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            font-size: 15px;
+            color: #555;
+        }
+
+        /* FORM SECTION */
+        .form-section {
+            background: #f4f4f4;
+            padding: 120px 0;
+        }
+
+        .form-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .form-heading small {
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #999;
+        }
+
+        .form-heading h2 {
+            margin-top: 16px;
+            font-size: 48px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .form-line {
+            width: 60px;
+            height: 2px;
+            background: #c7b199;
+            margin: 24px auto 0;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        .name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        label span {
+            color: red;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 160px;
+            resize: vertical;
+        }
+
+        .send-btn {
+            margin-top: 10px;
+            padding: 12px 40px;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: none;
+            background: #000;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .send-btn:hover {
+            background: #333;
+        }
+
+        .sub-label {
+            display: block;
+            font-size: 12px;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        /* MAP SECTION */
+        .map-section {
+            width: 100%;
+            height: 450px;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* FOOTER (same as story page) */
+        #footer {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #footer .main {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: center;
+            background-color: rgba(36, 35, 35, 0.1);
+            padding: 50px;
+        }
+
+        #footer .main .child1,
+        #footer .main .child2,
+        #footer .main .child3,
+        #footer .main .child4 {
+            padding: 30px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #footer .main .child1 {
+            margin-right: 70px;
+        }
+
+        #footer .main .child1 p {
+            font-weight: 500;
+            color: gray;
+        }
+
+        #footer .main .child2 h2,
+        #footer .main .child3 h2,
+        #footer .main .child4 h2 {
+            padding-bottom: 20px;
+            font-weight: 760;
+        }
+
+        #footer .main .child2 p,
+        #footer .main .child3 p {
+            color: burlywood;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        #footer .main .child2 p:hover,
+        #footer .main .child3 p:hover {
+            color: #000;
+        }
+
+        #footer .main .child4 input {
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        #footer .main .child4 button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            color: #fff;
+            background-color: #000;
+            border: none;
+            font-size: 16px;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        #footer .main .child4 button:hover {
+            background-color: burlywood;
+            transition: 0.3s;
+        }
+
+        #footer .main2 {
+            background-color: rgba(36, 35, 35, 0.1);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 80px;
+        }
+
+        #footer .main2 .child5 {
+            font-weight: 500;
+            color: gray;
+        }
+
+        #footer .main2 .child6 {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <section class="header">
+        <a class="active" href="index.html">
+            <img src="./logo.png" class="logo" />
+        </a>
+        <div>
+            <ul id="navbar">
+                <li><a href="shopall.html">SHOP ALL</a></li>
+                <li><a href="decor.html">DECOR</a></li>
+                <li><a href="office.html">OFFICE</a></li>
+                <li><a href="#"><ion-icon name="search-outline"></ion-icon></a></li>
+                <li><a href="story.html">STORY</a></li>
+                <li><a href="contact" class="active">CONTACT</a></li>
+                <li><a href="trackorder.html">TRACK ORDER</a></li>
+                <li><a href="help.html">HELP</a></li>
+                <li><a href="login.html">LOGIN</a></li>
+                <li>
+                    <a href="#" class="cart-toggle" aria-label="Open cart">
+                        <ion-icon name="cart-outline"></ion-icon>
+                        <span id="cartCount" class="cart-count">0</span>
+                    </a>
+                </li>
+
+
+            </ul>
+        </div>
+    </section>
+
+    <!-- HERO: CONTACT US -->
+    <section class="contact-hero">
+        <small>DON'T BE A STRANGER</small>
+        <h1>CONTACT US</h1>
+        <div class="contact-line"></div>
+    </section>
+
+    <!-- CONTACT CARDS -->
+    <section class="contact-cards">
+        <div class="contact-card">
+            <div class="contact-card-icon">
+                <ion-icon name="call-outline"></ion-icon>
+            </div>
+            <h3>PHONE NUMBER</h3>
+            <p>929-242-6868</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-card-icon">
+                <ion-icon name="mail-outline"></ion-icon>
+            </div>
+            <h3>EMAIL</h3>
+            <p>contact@info.com</p>
+        </div>
+
+        <div class="contact-card">
+            <div class="contact-card-icon">
+                <ion-icon name="location-outline"></ion-icon>
+            </div>
+            <h3>ADDRESS</h3>
+            <p>123 Fifth Avenue, New York, NY 10160</p>
+        </div>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section">
+        <div class="form-inner">
+            <div class="form-heading">
+                <small>MESSAGE US</small>
+                <h2>GET IN TOUCH</h2>
+                <div class="form-line"></div>
+            </div>
+
+            <form>
+                <div class="name-row">
+                    <div class="form-group">
+                        <label> Name <span>*</span></label>
+                        <input type="text" required />
+                        <span class="sub-label">First</span>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <input type="text" required />
+                        <span class="sub-label">Last</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email <span>*</span></label>
+                    <input type="email" required />
+                </div>
+
+                <div class="form-group">
+                    <label>Message <span>*</span></label>
+                    <textarea required></textarea>
+                </div>
+
+                <button type="submit" class="send-btn">SEND</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="map-section">
+        <!-- Simple Google Maps embed (London Eye example) -->
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d19801.50393109866!2d-0.132054!3d51.5032976!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604b900bf893f%3A0xf9c0f8fd014f0ad2!2sLondon%20Eye!5e0!3m2!1sen!2suk!4v1700000000000"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <!-- FOOTER -->
+    <section id="footer">
+        <div class="main">
+            <div class="child1">
+                <h2>FURNITURE</h2>
+                <p>SHOP</p>
+            </div>
+            <div class="child2">
+                <h2>LINKS</h2>
+                <p>Story</p>
+                <p>Contact</p>
+                <p>Track</p>
+                <p>Help</p>
+            </div>
+            <div class="child3">
+                <h2>CATEGORY</h2>
+                <p>Bedroom (6)</p>
+                <p>Decor (9)</p>
+                <p>Living Room (6)</p>
+                <p>Office (11)</p>
+            </div>
+            <div class="child4">
+                <h2>SUBSCRIBE</h2>
+                <input type="email" placeholder="Your email address...." />
+                <button>Subscribe</button>
+            </div>
+        </div>
+        <hr />
+        <div class="main2">
+            <div class="child5">
+                <p>Copyright © 2025 Furniture Shop | Powered by Furniture Shop</p>
+            </div>
+            <div class="child6">
+                <ion-icon id="icon" name="logo-facebook"></ion-icon>
+                <ion-icon id="icon" name="logo-youtube"></ion-icon>
+                <ion-icon id="icon" name="logo-instagram"></ion-icon>
+                <ion-icon id="icon" name="logo-twitter"></ion-icon>
+            </div>
+        </div>
+    </section>
+    <!-- CART OVERLAY (same structure used on product pages) -->
+    <div class="cart-overlay" id="cartOverlay" aria-hidden="true" style="display:none;">
+        <div class="cart-panel" role="dialog" aria-label="Shopping cart">
+            <div class="cart-header">
+                <h3>Shopping Cart</h3>
+                <button class="cart-close" id="cartClose" aria-label="Close cart">&times;</button>
+            </div>
+
+            <!-- cartBody will be injected by JS -->
+            <div id="cartBody" class="cart-body">No products in the cart.</div>
+
+            <div class="cart-footer">
+                <div class="cart-foot-sub"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+                <button class="cart-continue" id="viewCartBtn">View cart</button>
+                <button class="checkout" id="checkoutBtn">Checkout</button>
+                <a href="shopall.html" ><button class="continueshop">continue shopping</button></a>
+            </div>
+        </div>
+    </div>
+
+    <script src="toggle.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="./index.js"></script>
+</body>
+
+</html>
